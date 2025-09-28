@@ -1,0 +1,27 @@
+if [ $# -eq 0 ]
+  then
+    echo "No argument supplied"
+    exit
+fi
+number=$1
+mkdir -p /nfs/home /swapfiles /tmpfiles
+mount.nfs 10.31.0.1:/localdisk/home32 /nfs/home
+mount.nfs 10.31.0.1:/localdisk/swapfiles /swapfiles
+mount.nfs 10.31.0.1:/localdisk/tmpfiles /tmpfiles
+losetup /dev/loop0 /swapfiles/swapfile-$number
+mount -o bind /tmpfiles/$number /tmp
+
+swapon /dev/loop0
+
+echo "dev:x:1000:1000:Developer,,,:/nfs/home/dev:/bin/bash" >> /etc/passwd
+echo "dev:x:1000:" >> /etc/group
+
+chmod u+s /usr/bin/sudo
+mkdir -p /etc/sudoers.d
+echo "dev  ALL=(ALL)   NOPASSWD:ALL" > /etc/sudoers.d/90-dev
+chmod 400 /etc/sudoers.d/90-dev
+
+rm /etc/resolv.conf
+echo "nameserver 10.5.0.1" > /etc/resolv.conf
+echo "nameserver 8.8.8.8" >> /etc/resolv.conf
+echo "nameserver 4.4.4.4" >> /etc/resolv.conf

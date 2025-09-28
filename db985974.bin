@@ -1,0 +1,13 @@
+root:$6$XxlJ1glP$WbaDbJ7GUO/5JWC4TeypKcSa1upuTc2CwFoOtQtSI7NL/iy25v5D0wbZmZ1QSYjrJQn7e5UO6PfFWkjwMDkec.:::::::
+daemon:*:::::::
+bin:*:::::::
+sys:*:::::::
+sync:*:::::::
+mail:*:::::::
+www-data:*:::::::
+operator:*:::::::
+nobody:*:::::::
+chrony:*:::::::
+mosquitto:*:::::::
+sshd:*:::::::
+postgres:*:::::::
